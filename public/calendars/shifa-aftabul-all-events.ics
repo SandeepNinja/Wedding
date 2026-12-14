@@ -1,0 +1,53 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shifa Azam & Aftabul Haque Wedding//Save The Date//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Shifa & Aftabul Wedding (8-10 Jan 2027)
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:haldi-shifa-aftabul-2027@wedding.kolkata
+DTSTAMP:20261211T100000Z
+DTSTART:20270108T133000Z
+DTEND:20270108T173000Z
+SUMMARY:Haldi Celebration (Bride's Side) — Shifa Azam & Aftabul Haque
+LOCATION:Heera Banquet\, Ripon Street\, Kolkata - 700016
+DESCRIPTION:Save the Date! Haldi Celebration (Bride's Side Only) for Shifa Azam.\nTime: 7:00 PM Onwards (IST)\nTheme: Playful & Colourful\nVenue: Heera Banquet\, Ripon Street\, Kolkata - 700016
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Reminder: Shifa Azam Haldi Celebration at Heera Banquet tonight at 7:00 PM
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:nikkah-shifa-aftabul-2027@wedding.kolkata
+DTSTAMP:20261211T100000Z
+DTSTART:20270109T063000Z
+DTEND:20270109T113000Z
+SUMMARY:Nikkah Ceremony — Shifa Azam & Aftabul Haque (The Ganges Cruise)
+LOCATION:The Ganges Cruise\, Outram Ghat\, Ferry Terminal\, Strand Road\, Kolkata - 700021
+DESCRIPTION:Save the Date! Nikkah Ceremony of Shifa Azam & Aftabul Haque.\nSchedule (IST): Baraat Arrival 12:00 PM | Cruise Departure 1:00 PM | Nikkah 2:00 PM | Lunch 3:00 PM | Rukhsati 5:00 PM\nTheme: Ivory\, Baby Pink & Light Green Pastels\nVenue: The Ganges Cruise\, Outram Ghat\, Ferry Terminal\, Strand Road\, Kolkata - 700021
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Reminder: Nikkah of Shifa & Aftabul at The Ganges Cruise (Outram Ghat) today at 12:00 PM
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:walima-shifa-aftabul-2027@wedding.kolkata
+DTSTAMP:20261211T100000Z
+DTSTART:20270110T143000Z
+DTEND:20270110T182900Z
+SUMMARY:Walima Reception & Sufi Night — Aftabul Haque & Shifa Azam
+LOCATION:Ojas Banquets\, 3rd Floor\, Haute Street Building\, 86A\, JBS Haldane Avenue\, Seal Lane\, Topsia\, Kolkata - 700046
+DESCRIPTION:Save the Date! Walima Reception & Candlelit Sufi Night of Aftabul Haque & Shifa Azam.\nSchedule (IST): Reception 8:00 PM | Dinner 9:00 PM | Sufi Night 10:30 PM\nTheme: Maroon & Black Sufi Evening\nVenue: Ojas Banquets\, 3rd Floor\, Haute Street Building\, 86A\, JBS Haldane Avenue\, Topsia\, Kolkata - 700046
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Reminder: Walima Reception & Sufi Night at Ojas Banquets tonight at 8:00 PM
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

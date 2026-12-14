@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Suraiya & Zahid Nikah//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:suraiya-zahid-haldi-20261226@ckp
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T113000Z
+DTEND:20261226T153000Z
+SUMMARY:Rasm-e-Haldi — Suraiya Perween & Md. Zahid Reyaz
+DESCRIPTION:An evening of warm blessings, fragrant haldi & golden glow. Contact: Md. Asif (9060806781).
+LOCATION:Azad Basti, Simidiri, Chakradharpur-833102, Jharkhand
+END:VEVENT
+END:VCALENDAR

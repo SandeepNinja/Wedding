@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shifa Azam & Aftabul Haque Wedding//Save The Date//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Nikkah — Shifa & Aftabul
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:nikkah-shifa-aftabul-2027@wedding.kolkata
+DTSTAMP:20261211T100000Z
+DTSTART:20270109T063000Z
+DTEND:20270109T113000Z
+SUMMARY:Nikkah Ceremony — Shifa Azam & Aftabul Haque (The Ganges Cruise)
+LOCATION:The Ganges Cruise\, Outram Ghat\, Ferry Terminal\, Strand Road\, Kolkata - 700021
+DESCRIPTION:Save the Date! Nikkah Ceremony of Shifa Azam & Aftabul Haque.\nSchedule (IST): Baraat Arrival 12:00 PM | Cruise Departure 1:00 PM | Nikkah 2:00 PM | Lunch 3:00 PM | Rukhsati 5:00 PM\nTheme: Ivory\, Baby Pink & Light Green Pastels\nVenue: The Ganges Cruise\, Outram Ghat\, Ferry Terminal\, Strand Road\, Kolkata - 700021
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Reminder: Nikkah of Shifa & Aftabul at The Ganges Cruise today at 12:00 PM
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

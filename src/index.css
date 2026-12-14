@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-monogram: "Cinzel Decorative", "Playfair Display", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --font-arabic: "Amiri", "Playfair Display", Georgia, serif;
+  --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-pearl: #fdfaf5;
+  --color-ivory: #f9eef0;
+  --color-blush: #f8ecee;
+  --color-gold-light: #f5e09b;
+  --color-gold: #d4af37;
+  --color-gold-deep: #9c7a19;
+  --color-wine: #6e1f2f;
+  --color-wine-deep: #4e1220;
+  --color-ink: #3a1720;
+  --color-ink-muted: #6e4b52;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #fdfaf5;
+    color: #3a1720;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+/* Signature blush-rose & ivory cotton paper canvas from Suraiya & Zahid HTML */
+.paper-texture {
+  background-color: #fdfaf5;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(110, 31, 47, 0.014) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(212, 175, 55, 0.018) 0 1px, transparent 1px 5px),
+    radial-gradient(85% 45% at 50% 6%, rgba(248, 236, 238, 0.85) 0%, rgba(253, 250, 245, 0) 68%),
+    radial-gradient(75% 38% at 15% 35%, rgba(248, 236, 238, 0.72) 0%, rgba(253, 250, 245, 0) 65%),
+    radial-gradient(80% 40% at 85% 60%, rgba(248, 236, 238, 0.78) 0%, rgba(253, 250, 245, 0) 68%),
+    radial-gradient(90% 45% at 50% 92%, rgba(248, 236, 238, 0.85) 0%, rgba(253, 250, 245, 0) 72%),
+    linear-gradient(180deg, #fdfaf5 0%, #fbf3f4 28%, #fdfaf5 55%, #f9eef0 80%, #fdfaf5 100%);
+}
+
+/* Signature velvet wine surface from Suraiya & Zahid HTML */
+.velvet-wine {
+  background:
+    radial-gradient(circle at 28% 20%, rgba(164, 52, 76, 0.42) 0%, rgba(110, 31, 47, 0) 58%),
+    radial-gradient(circle at 80% 85%, rgba(62, 12, 24, 0.65) 0%, rgba(110, 31, 47, 0) 60%),
+    linear-gradient(145deg, #7d2537 0%, #6e1f2f 42%, #551422 100%);
+}
+
+/* Metallic antique-gold foil text sheen (generous padding prevents ascender clipping) */
+.gold-foil-text {
+  display: inline-block;
+  padding: 0.24em 0.18em 0.16em 0.14em;
+  margin: -0.18em -0.14em -0.12em -0.1em;
+  background: linear-gradient(
+    135deg,
+    #8f6b14 0%,
+    #d4af37 28%,
+    #f5e09b 50%,
+    #c69b27 72%,
+    #8a6510 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: foil-shimmer 9s ease-in-out infinite;
+}
+
+.gold-foil-text-light {
+  display: inline-block;
+  padding: 0.24em 0.18em 0.16em 0.14em;
+  margin: -0.18em -0.14em -0.12em -0.1em;
+  background: linear-gradient(
+    125deg,
+    #dfc064 0%,
+    #f9ebba 32%,
+    #e7c76e 56%,
+    #fff2c6 78%,
+    #cca135 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: foil-shimmer 10s ease-in-out infinite;
+}
+
+@keyframes foil-shimmer {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Subtle embossed stationery shadow tinted in royal wine */
+.stationery-card {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.92) inset,
+    0 20px 48px -20px rgba(110, 31, 47, 0.16),
+    0 2px 10px -4px rgba(110, 31, 47, 0.08);
+}
+
+.stationery-card-dark {
+  box-shadow:
+    0 1px 0 rgba(240, 215, 136, 0.18) inset,
+    0 26px 56px -22px rgba(62, 12, 24, 0.55);
+}
+
+/* Diagonal metallic gold sheen sweep */
+.foil-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.foil-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -40% -80%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 245, 214, 0.34) 48%,
+    rgba(212, 175, 55, 0.16) 52%,
+    transparent 62%
+  );
+  transform: translateX(-60%) rotate(8deg);
+  animation: sheen-glide 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes sheen-glide {
+  0%, 55% {
+    transform: translateX(-65%) rotate(8deg);
+    opacity: 0;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(65%) rotate(8deg);
+    opacity: 0;
+  }
+}
+
+/* Gentle floating aura for Mughal crest */
+@keyframes royal-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-royal-float {
+  animation: royal-float 6s ease-in-out infinite;
+}
+
+/* Ambient lantern sway & floral corner breathing from HTML background */
+@keyframes gentleSway {
+  0%, 100% {
+    transform: rotate(-2.2deg);
+  }
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+
+@keyframes roseBreathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-1.2deg) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) rotate(1.4deg) scale(1.02);
+  }
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% {
+    opacity: 0.22;
+    transform: scale(0.7) rotate(0deg);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.15) rotate(45deg);
+  }
+}
+
+.anim-sway {
+  transform-origin: top center;
+  animation: gentleSway 6.4s ease-in-out infinite;
+}
+
+.anim-rose-breathe {
+  animation: roseBreathe 7.6s ease-in-out infinite;
+}
+
+.anim-sparkle {
+  animation: sparkleTwinkle 3.2s ease-in-out infinite;
+}
+
+/* Subtle candlelight warmth glow */
+@keyframes candle-glow {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.06);
+  }
+}
+
+.animate-candle-glow {
+  animation: candle-glow 4.8s ease-in-out infinite;
+}
+
+/* Animated equalizer bars for playing Wedding Nasheed */
+@keyframes eq-bar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq-1 {
+  animation: eq-bar 0.75s ease-in-out infinite;
+}
+.animate-eq-2 {
+  animation: eq-bar 0.55s ease-in-out 0.15s infinite;
+}
+.animate-eq-3 {
+  animation: eq-bar 0.85s ease-in-out 0.3s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-foil-text,
+  .gold-foil-text-light,
+  .foil-sheen::after,
+  .animate-royal-float,
+  .animate-candle-glow,
+  .anim-sway,
+  .anim-rose-breathe,
+  .anim-sparkle,
+  .animate-eq-1,
+  .animate-eq-2,
+  .animate-eq-3 {
+    animation: none;
+  }
+}
+
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}

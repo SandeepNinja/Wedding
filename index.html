@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#6e1f2f" />
+    <script>
+      window.addEventListener(
+        'error',
+        function (event) {
+          if (event && typeof event.filename === 'string' && event.filename.indexOf('chrome-extension://') === 0) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        },
+        true
+      );
+    </script>
+    <title>Suraiya Perween &amp; Md. Zahid Reyaz — Royal Wedding Invitation</title>
+    <meta
+      name="description"
+      content="Nikah Invitation for Suraiya Perween &amp; Md. Zahid Reyaz — Rasm-e-Haldi, Arrival of Barat, Nikah Ceremony &amp; Wedding Lunch in Chakradharpur, Jharkhand, 26 &amp; 28 December 2026."
+    />
+    <meta property="og:title" content="Suraiya Perween &amp; Md. Zahid Reyaz — Royal Wedding Invitation" />
+    <meta
+      property="og:description"
+      content="Join Mrs. &amp; Mr. Md. Asif in celebrating the Nikah of Suraiya Perween &amp; Md. Zahid Reyaz on 28th December 2026 in Chakradharpur, Jharkhand."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#fdfaf5] text-[#3a1720] antialiased selection:bg-[#6e1f2f]/15 selection:text-[#6e1f2f]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

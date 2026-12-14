@@ -1,0 +1,8 @@
+{
+  "name": "Suraiya weds Zahid— Royal Wedding Invitation",
+  "description": "",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

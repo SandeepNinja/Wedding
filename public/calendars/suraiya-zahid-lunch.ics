@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Suraiya & Zahid Nikah//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:suraiya-zahid-lunch-20261228@ckp
+DTSTAMP:20261201T000000Z
+DTSTART:20261228T073000Z
+DTEND:20261228T113000Z
+SUMMARY:Wedding Lunch — Suraiya Perween & Md. Zahid Reyaz
+DESCRIPTION:Royal hospitality & celebratory banquet with family and friends. Arrival of Barat & Lunch at 1:00 PM, Nikah at 2:00 PM. Contact: Md. Asif (9060806781).
+LOCATION:Mahatma Gandhi Sabhagar (Community Hall), Opp. SERSA Stadium, Chakradharpur-833102, West Singhbhum, Jharkhand
+END:VEVENT
+END:VCALENDAR

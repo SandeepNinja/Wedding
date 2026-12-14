@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Suraiya & Zahid Nikah//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:suraiya-zahid-haldi-20261226@ckp
+DTSTAMP:20261201T000000Z
+DTSTART:20261226T113000Z
+DTEND:20261226T153000Z
+SUMMARY:Rasm-e-Haldi — Suraiya Perween & Md. Zahid Reyaz
+DESCRIPTION:An evening of warm blessings, fragrant haldi & golden glow. Contact: Md. Asif (9060806781).
+LOCATION:Azad Basti, Simidiri, Chakradharpur-833102, Jharkhand
+END:VEVENT
+BEGIN:VEVENT
+UID:suraiya-zahid-nikah-20261228@ckp
+DTSTAMP:20261201T000000Z
+DTSTART:20261228T073000Z
+DTEND:20261228T113000Z
+SUMMARY:Nikah Ceremony — Suraiya Perween & Md. Zahid Reyaz
+DESCRIPTION:With the blessings of Almighty Allah, Mrs. & Mr. Md. Asif cordially invite you to the Nikah Ceremony of Suraiya Perween & Md. Zahid Reyaz. Arrival of Barat & Lunch at 1:00 PM, Nikah at 2:00 PM. Contact: Md. Asif (9060806781).
+LOCATION:Mahatma Gandhi Sabhagar (Community Hall), Opp. SERSA Stadium, Chakradharpur-833102, West Singhbhum, Jharkhand
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Reminder: Nikah Ceremony of Suraiya & Zahid tomorrow at Mahatma Gandhi Sabhagar, Chakradharpur
+END:VALARM
+END:VEVENT
+END:VCALENDAR
