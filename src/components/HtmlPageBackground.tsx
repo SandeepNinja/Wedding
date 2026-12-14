@@ -5,6 +5,7 @@ export interface FloralBackgroundAssets {
   lanternMain: string;
   lanternSmall: string;
   roseClusterSharp: string;
+  venueMap: string;
 }
 
 let cachedAssets: FloralBackgroundAssets | null = null;
@@ -432,6 +433,130 @@ function buildLanternDataUrl(isMain: boolean): string {
   return canvas.toDataURL('image/png');
 }
 
+function buildVenueMapDataUrl(): string {
+  const [canvas, ctx] = createCanvas(720, 420);
+  const bg = ctx.createLinearGradient(0, 0, 720, 420);
+  bg.addColorStop(0, '#fdf9f0');
+  bg.addColorStop(0.5, '#f9f1e4');
+  bg.addColorStop(1, '#f7ebea');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, 720, 420);
+
+  ctx.strokeStyle = 'rgba(212, 175, 55, 0.14)';
+  ctx.lineWidth = 1;
+  for (let x = 36; x < 720; x += 48) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, 420);
+    ctx.stroke();
+  }
+  for (let y = 36; y < 420; y += 48) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(720, y);
+    ctx.stroke();
+  }
+
+  // SERSA Stadium
+  ctx.fillStyle = 'rgba(154, 176, 153, 0.28)';
+  ctx.strokeStyle = 'rgba(124, 148, 125, 0.55)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.ellipse(255, 245, 92, 58, -0.14, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.ellipse(255, 245, 68, 38, -0.14, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Surrounding blocks
+  ctx.fillStyle = 'rgba(212, 175, 55, 0.1)';
+  ctx.strokeStyle = 'rgba(196, 154, 42, 0.25)';
+  ctx.lineWidth = 1;
+  const blocks: [number, number, number, number][] = [
+    [52, 58, 108, 66],
+    [192, 48, 126, 62],
+    [354, 52, 118, 72],
+    [530, 232, 124, 86],
+    [72, 314, 118, 66],
+    [350, 310, 134, 68],
+  ];
+  blocks.forEach(([x, y, w, h]) => {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, 8);
+    ctx.fill();
+    ctx.stroke();
+  });
+
+  // Roads
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = 'rgba(182, 145, 62, 0.36)';
+  ctx.lineWidth = 24;
+  ctx.beginPath();
+  ctx.moveTo(0, 212);
+  ctx.quadraticCurveTo(220, 152, 430, 176);
+  ctx.quadraticCurveTo(560, 192, 720, 132);
+  ctx.stroke();
+  ctx.lineWidth = 16;
+  ctx.beginPath();
+  ctx.moveTo(418, 0);
+  ctx.quadraticCurveTo(410, 210, 446, 420);
+  ctx.stroke();
+
+  ctx.strokeStyle = '#fffdf8';
+  ctx.lineWidth = 18;
+  ctx.beginPath();
+  ctx.moveTo(0, 212);
+  ctx.quadraticCurveTo(220, 152, 430, 176);
+  ctx.quadraticCurveTo(560, 192, 720, 132);
+  ctx.stroke();
+  ctx.lineWidth = 11;
+  ctx.beginPath();
+  ctx.moveTo(418, 0);
+  ctx.quadraticCurveTo(410, 210, 446, 420);
+  ctx.stroke();
+
+  // Mahatma Gandhi Sabhagar venue footprint
+  ctx.fillStyle = 'rgba(110, 31, 47, 0.14)';
+  ctx.strokeStyle = '#6e1f2f';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(452, 114, 108, 64, 10);
+  ctx.fill();
+  ctx.stroke();
+
+  // Compass rose
+  const cx = 72;
+  const cy = 354;
+  ctx.strokeStyle = 'rgba(180, 138, 36, 0.55)';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.fillStyle = 'rgba(180, 138, 36, 0.55)';
+  ctx.beginPath();
+  ctx.moveTo(cx, 328);
+  ctx.lineTo(77, cy);
+  ctx.lineTo(cx, 380);
+  ctx.lineTo(67, cy);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = '#5c725d';
+  ctx.font = '600 13px Montserrat, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('SERSA STADIUM', 255, 249);
+  ctx.fillStyle = '#7d5b24';
+  ctx.font = '500 11px Montserrat, sans-serif';
+  ctx.fillText('CHAKRADHARPUR', 142, 140);
+
+  return canvas.toDataURL('image/png');
+}
+
 export function getFloralBackgroundAssets(): FloralBackgroundAssets {
   if (!cachedAssets) {
     cachedAssets = {
@@ -439,6 +564,7 @@ export function getFloralBackgroundAssets(): FloralBackgroundAssets {
       lanternMain: buildLanternDataUrl(true),
       lanternSmall: buildLanternDataUrl(false),
       roseClusterSharp: buildRoseClusterDataUrl(),
+      venueMap: buildVenueMapDataUrl(),
     };
   }
   return cachedAssets;
@@ -530,7 +656,7 @@ export function HtmlPageBackground() {
   if (!assets) return null;
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-10 overflow-hidden no-print">
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-30 overflow-hidden no-print">
       {/* Repeating gold Islamic jali lattice borders along left & right edges */}
       <div
         className="fixed inset-y-0 left-0 w-7 sm:w-12 md:w-16 opacity-80"

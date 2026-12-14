@@ -132,10 +132,13 @@ export function HeroSection() {
                     initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.85, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                    className="font-[family-name:var(--font-serif)] text-4xl sm:text-5xl lg:text-[3.35rem] font-semibold italic leading-[1.28] tracking-wide text-[#6e1f2f]"
+                    className="font-[family-name:var(--font-serif)] text-4xl sm:text-5xl lg:text-[3.35rem] font-semibold italic leading-[1.25] tracking-wide text-[#6e1f2f]"
                   >
                     {WEDDING_INFO.bride.name}
                   </motion.h1>
+                  <p className="mt-0.5 font-[family-name:var(--font-serif)] text-sm italic text-[#7a5058]">
+                    {WEDDING_INFO.bride.parentsLabel} {WEDDING_INFO.bride.parents}
+                  </p>
 
                   <motion.span
                     initial={{ opacity: 0 }}
@@ -150,10 +153,13 @@ export function HeroSection() {
                     initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.85, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                    className="font-[family-name:var(--font-serif)] text-4xl sm:text-5xl lg:text-[3.35rem] font-semibold italic leading-[1.28] tracking-wide text-[#6e1f2f]"
+                    className="font-[family-name:var(--font-serif)] text-4xl sm:text-5xl lg:text-[3.35rem] font-semibold italic leading-[1.25] tracking-wide text-[#6e1f2f]"
                   >
                     {WEDDING_INFO.groom.name}
                   </motion.p>
+                  <p className="mt-0.5 font-[family-name:var(--font-serif)] text-sm italic text-[#7a5058]">
+                    {WEDDING_INFO.groom.parentsLabel} {WEDDING_INFO.groom.parents}
+                  </p>
                 </div>
 
                 {/* Unboxed Dates & Venue City */}

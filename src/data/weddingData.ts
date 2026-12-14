@@ -1,5 +1,12 @@
 import haldiImage from '../assets/images/haldi_bride_genda_phool_1797245651611.jpg';
 
+export function withBase(relativePath: string): string {
+  const base = import.meta.env.BASE_URL || './';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  const normalizedPath = relativePath.replace(/^\/+/, '');
+  return `${normalizedBase}${normalizedPath}`;
+}
+
 export interface ScheduleItem {
   time: string;
   label: string;
@@ -161,7 +168,7 @@ export const CEREMONIES: CeremonyEvent[] = [
     venueAddress: MAHATMA_GANDHI_ADDRESS,
     mapsQuery: 'Mahatma Gandhi Sabhagar, Opp. SERSA Stadium, Chakradharpur, Jharkhand 833102',
     mapsUrl: MAHATMA_GANDHI_MAPS,
-    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-14_at_4.42.52_PM_73386b37.jpeg',
+    imageUrl: withBase('assets/aistudio/WhatsApp_Image_2026-12-14_at_4.42.52_PM_73386b37.jpeg'),
     imageAlt:
       'Faceless Indian Muslim wedding couple framed by ivory drapes, blush florals, and warm lanterns, the groom in an ivory gold-embroidered sherwani standing beside the seated bride',
     schedule: [
@@ -205,7 +212,7 @@ export const CEREMONIES: CeremonyEvent[] = [
     venueAddress: MAHATMA_GANDHI_ADDRESS,
     mapsQuery: 'Mahatma Gandhi Sabhagar, Opp. SERSA Stadium, Chakradharpur, Jharkhand 833102',
     mapsUrl: MAHATMA_GANDHI_MAPS,
-    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-14_at_4.41.39_PM_22056bb1.jpeg',
+    imageUrl: withBase('assets/aistudio/WhatsApp_Image_2026-12-14_at_4.41.39_PM_22056bb1.jpeg'),
     imageAlt:
       'Faceless Indian Muslim wedding couple on a champagne-gold draped floral stage, the groom in an antique-gold embroidered sherwani beside the seated bride in a deep burgundy gold-zari bridal lehenga',
     schedule: [
@@ -227,10 +234,10 @@ export const CEREMONIES: CeremonyEvent[] = [
   },
 ];
 
-export const ALL_EVENTS_ICS_PATH = '/calendars/suraiya-zahid-all-events.ics';
+export const ALL_EVENTS_ICS_PATH = withBase('calendars/suraiya-zahid-all-events.ics');
 
 export function getEventIcsPath(eventId: CeremonyEvent['id']): string {
-  return `/calendars/suraiya-zahid-${eventId}.ics`;
+  return withBase(`calendars/suraiya-zahid-${eventId}.ics`);
 }
 
 export function isAppleMobileDevice(): boolean {
@@ -287,8 +294,9 @@ export function getDirectCalendarLink(event?: CeremonyEvent): {
 } {
   if (isAppleMobileDevice() && typeof window !== 'undefined' && window.location.host) {
     const path = event ? getEventIcsPath(event.id) : ALL_EVENTS_ICS_PATH;
+    const resolvedUrl = new URL(path, window.location.href);
     return {
-      href: `webcal://${window.location.host}${path}`,
+      href: `webcal://${resolvedUrl.host}${resolvedUrl.pathname}`,
       external: false,
     };
   }

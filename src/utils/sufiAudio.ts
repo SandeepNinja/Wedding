@@ -2,8 +2,11 @@
 // Automatically starts playback on page entry (with seamless first-tap unlock if
 // the browser blocks unmuted autoplay) and respects manual Mute from the top bar.
 
-export const WEDDING_AUDIO_SRC =
-  '/assets/aistudio/WhatsApp_Audio_2026-12-11_at_4.31.17_PM_af8e52dd.mpeg';
+import { withBase } from '../data/weddingData';
+
+export const WEDDING_AUDIO_SRC = withBase(
+  'assets/aistudio/WhatsApp_Audio_2026-12-11_at_4.31.17_PM_af8e52dd.mpeg'
+);
 
 class WeddingAudioController {
   private audio: HTMLAudioElement | null = null;

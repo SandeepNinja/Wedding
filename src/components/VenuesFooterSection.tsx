@@ -3,9 +3,11 @@ import { motion } from 'motion/react';
 import { Check, Copy, ExternalLink, MapPin, Phone } from 'lucide-react';
 import { CEREMONIES, WEDDING_INFO } from '../data/weddingData';
 import { ArchDivider, MonogramSZ } from './RoyalOrnament';
+import { useFloralBackgroundAssets } from './HtmlPageBackground';
 
 export function VenuesFooterSection() {
   const [copiedVenue, setCopiedVenue] = useState<string | null>(null);
+  const floralAssets = useFloralBackgroundAssets();
 
   const haldiEvent = CEREMONIES.find((c) => c.id === 'haldi') ?? CEREMONIES[0];
   const nikahEvent = CEREMONIES.find((c) => c.id === 'nikah') ?? CEREMONIES[1];
@@ -24,7 +26,7 @@ export function VenuesFooterSection() {
 
   return (
     <>
-      {/* Chakradharpur Venues & Contact Directory */}
+      {/* Chakradharpur Venues, Illustrated Map & Contact Directory */}
       <section id="venues" className="relative px-2 py-16 sm:px-6 sm:py-24">
         <div className="mx-auto max-w-6xl">
           <motion.div
@@ -35,14 +37,82 @@ export function VenuesFooterSection() {
             className="text-center"
           >
             <p className="text-xs font-medium tracking-[0.22em] text-[#8a6814] uppercase">
-              Celebration Venues · {WEDDING_INFO.city}
+              Celebration Venue · {WEDDING_INFO.city}
             </p>
             <h2 className="mt-2 font-[family-name:var(--font-serif)] text-3xl sm:text-4xl font-medium text-[#6e1f2f]">
               Location &amp; Directions
             </h2>
           </motion.div>
 
-          <div className="mt-12 grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
+          {/* Illustrated Interactive Chakradharpur Venue Map from suraiya-weds-zahid.html */}
+          {floralAssets && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+              className="stationery-card mx-auto mt-10 max-w-4xl overflow-hidden border border-[#d4af37]/55 bg-[#fdfaf5]"
+            >
+              <a
+                href={nikahEvent.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Mahatma Gandhi Sabhagar, Chakradharpur in Google Maps"
+                className="group relative block aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#d4af37]"
+              >
+                <img
+                  src={floralAssets.venueMap}
+                  alt="Illustrated map showing Mahatma Gandhi Sabhagar opposite SERSA Stadium in Chakradharpur"
+                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+                <svg
+                  viewBox="0 0 720 420"
+                  className="pointer-events-none absolute inset-0 h-full w-full"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M 48 206 Q 220 156 416 176 Q 465 180 506 146"
+                    stroke="rgba(110,31,47,0.2)"
+                    strokeWidth="6"
+                    strokeLinecap="round"
+                  />
+                  <motion.path
+                    d="M 48 206 Q 220 156 416 176 Q 465 180 506 146"
+                    stroke="#d4af37"
+                    strokeWidth="4.5"
+                    strokeLinecap="round"
+                    initial={{ pathLength: 0 }}
+                    whileInView={{ pathLength: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
+                  />
+                  <circle cx="48" cy="206" r="6" fill="#fdfaf5" stroke="#6e1f2f" strokeWidth="2.5" />
+                  <g transform="translate(506, 146)">
+                    <circle
+                      r="18"
+                      fill="#d4af37"
+                      opacity="0.32"
+                      style={{ transformOrigin: '0 0', animation: 'pinRipple 2.4s ease-out infinite' }}
+                    />
+                    <path
+                      d="M0 -34C-10 -34 -18 -26 -18 -16C-18 -5 0 4 0 4C0 4 18 -5 18 -16C18 -26 10 -34 0 -34Z"
+                      fill="#6e1f2f"
+                      stroke="#f5e09b"
+                      strokeWidth="2.5"
+                    />
+                    <circle cx="0" cy="-16" r="5.5" fill="#f5e09b" />
+                  </g>
+                </svg>
+                <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 border border-[#d4af37]/60 bg-[#fdfaf5]/95 px-3 py-1.5 text-[11px] font-medium text-[#6e1f2f] shadow-sm">
+                  <MapPin className="h-3.5 w-3.5 text-[#d4af37]" aria-hidden="true" />
+                  <span>Tap map to open Google Maps</span>
+                </span>
+              </a>
+            </motion.div>
+          )}
+
+          <div className="mt-10 grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
             {/* Main Nikah & Wedding Lunch Venue */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -231,7 +301,7 @@ export function VenuesFooterSection() {
       </section>
 
       {/* Closing Dua & Royal Monogram Footer */}
-      <footer className="border-t border-[#d4af37]/30 bg-[#fdfaf5]/90 px-4 py-14 sm:px-8">
+      <footer className="border-t border-[#d4af37]/30 px-4 py-14 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}

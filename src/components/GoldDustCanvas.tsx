@@ -183,7 +183,7 @@ export function GoldDustCanvas() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-10 opacity-90 no-print"
+      className="pointer-events-none fixed inset-0 z-30 opacity-90 no-print"
     />
   );
 }

@@ -72,7 +72,7 @@ export function KeepsakeCardsSection() {
   return (
     <section
       id="keepsake-cards"
-      className="relative border-y border-[#d4af37]/30 bg-[#f8ecee]/55 px-2 py-16 sm:px-6 sm:py-24"
+      className="relative border-y border-[#d4af37]/30 px-2 py-16 sm:px-6 sm:py-24"
     >
       <div className="mx-auto max-w-6xl">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">

@@ -31,7 +31,7 @@ export default function App() {
       <HtmlPageBackground />
       <GoldDustCanvas />
       <Header audioPlaying={audioPlaying} onToggleAudio={handleToggleAudio} />
-      <main className="relative z-20 px-4 sm:px-10 md:px-14">
+      <main className="relative z-20 px-7 sm:px-14 md:px-20">
         <HeroSection />
         <BlessingAndFamilySection />
         <CeremoniesSection />
